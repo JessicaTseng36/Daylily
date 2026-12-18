@@ -1,0 +1,222 @@
+    /* 針對滾動進場動畫與細節微調的原生 CSS 過渡效果 */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* 確保觸控按鈕與連結最小點擊區域舒適 */
+    .touch-target {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    /* 避免長文在窄螢幕產生水平溢出 */
+    body {
+      overflow-x: hidden;
+      background-color: #F5F5DC;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+    /* 白天模式柔和米白調性（#F5F5DC） */
+    body:not(.night-mode) header {
+      background-color: rgba(245, 245, 220, 0.94);
+      border-color: #e6e4c8;
+    }
+    body:not(.night-mode) #mobile-nav {
+      background-color: #F5F5DC;
+      border-color: #e6e4c8;
+    }
+    body:not(.night-mode) #experience.bg-white,
+    body:not(.night-mode) #ai-growth.bg-white {
+      background-color: #fafae8;
+      border-color: #e6e4c8;
+    }
+    /* 夜晚模式主題覆寫（18:00 至翌日 05:59 自動套用，或由使用者手動切換） */
+    body.night-mode {
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    /* 夜晚模式星空閃爍圖層 */
+    #night-stars-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    body.night-mode #night-stars-layer {
+      opacity: 1;
+    }
+    .night-star {
+      position: absolute;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.75);
+      animation: starTwinkle var(--twinkle-duration, 3s) ease-in-out infinite alternate;
+      animation-delay: var(--twinkle-delay, 0s);
+    }
+    @keyframes starTwinkle {
+      0% {
+        opacity: 0.15;
+        transform: scale(0.8);
+      }
+      50% {
+        opacity: 0.95;
+        transform: scale(1.2);
+      }
+      100% {
+        opacity: 0.25;
+        transform: scale(0.9);
+      }
+    }
+    body.night-mode header {
+      background-color: rgba(15, 23, 42, 0.95);
+      border-color: #1e293b;
+    }
+    body.night-mode header .site-logo {
+      color: #f8fafc;
+    }
+    body.night-mode header .site-logo:hover {
+      background-color: #1e293b;
+    }
+    body.night-mode header nav a:not([href="#summary"]) {
+      color: #cbd5e1;
+    }
+    body.night-mode header nav a:not([href="#summary"]):hover {
+      background-color: #1e293b;
+      color: #38bdf8;
+    }
+    body.night-mode #mobile-nav {
+      background-color: #0f172a;
+      border-color: #1e293b;
+    }
+    body.night-mode #mobile-nav a:not([href="#summary"]) {
+      color: #cbd5e1;
+    }
+    body.night-mode #mobile-nav a:not([href="#summary"]):hover {
+      background-color: #1e293b;
+      color: #38bdf8;
+    }
+    body.night-mode .nav-top {
+      color: #cbd5e1;
+    }
+    body.night-mode .nav-top:hover {
+      background-color: #1e293b;
+      color: #38bdf8;
+    }
+    body.night-mode .menu-panel-inner {
+      background-color: #0f172a;
+      border-color: #1e293b;
+    }
+    body.night-mode header .menu-panel a {
+      color: #cbd5e1 !important;
+    }
+    body.night-mode header .menu-panel a:hover {
+      background-color: #1e293b;
+      color: #38bdf8 !important;
+    }
+    body.night-mode #mobile-about-panel {
+      border-color: #334155;
+    }
+    body.night-mode #desktop-bgm-btn,
+    body.night-mode #mobile-bgm-btn,
+    body.night-mode #desktop-theme-btn,
+    body.night-mode #mobile-theme-btn {
+      background-color: #1e293b;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+    body.night-mode #about h2,
+    body.night-mode #experience h2,
+    body.night-mode #incident h2,
+    body.night-mode #ai-growth h2,
+    body.night-mode #faq h2,
+    body.night-mode #contact h2,
+    body.night-mode #experience h3 {
+      color: #f8fafc;
+    }
+    body.night-mode #about .bg-white,
+    body.night-mode #incident .bg-white,
+    body.night-mode #faq details,
+    body.night-mode #contact .bg-white {
+      background-color: #0f172a;
+      border-color: #1e293b;
+    }
+    body.night-mode #faq summary {
+      color: #f8fafc;
+    }
+    body.night-mode #faq p,
+    body.night-mode #contact p {
+      color: #cbd5e1;
+    }
+    body.night-mode #contact label {
+      color: #e2e8f0;
+    }
+    body.night-mode #contact input,
+    body.night-mode #contact select,
+    body.night-mode #contact textarea {
+      background-color: #1e293b;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+    body.night-mode #contact input::placeholder,
+    body.night-mode #contact textarea::placeholder {
+      color: #94a3b8;
+    }
+    body.night-mode #experience.bg-white,
+    body.night-mode #ai-growth.bg-white {
+      background-color: #0d1526;
+      border-color: #1e293b;
+    }
+    body.night-mode #experience .bg-slate-50,
+    body.night-mode #experience .bg-white,
+    body.night-mode #incident .bg-slate-50,
+    body.night-mode #about .skill-card,
+    body.night-mode #ai-growth .bg-white {
+      background-color: #131d33;
+      border-color: #263552;
+      color: #e2e8f0;
+    }
+    body.night-mode #ai-growth .bg-gradient-to-br {
+      background-image: linear-gradient(to bottom right, #0f172a, #162238);
+      border-color: #1e293b;
+    }
+    body.night-mode .text-slate-900 {
+      color: #f8fafc;
+    }
+    body.night-mode .text-slate-700,
+    body.night-mode .text-slate-600 {
+      color: #cbd5e1;
+    }
+    /* 夜晚模式下將深色背景上的藍色強調文字調亮，提升閱讀對比度 */
+    body.night-mode .text-brand-800 {
+      color: #7dd3fc;
+    }
+    body.night-mode .text-brand-700 {
+      color: #38bdf8;
+    }
+    body.night-mode .text-brand-600 {
+      color: #38bdf8;
+    }
+    /* 若藍色文字位於白色或亮色背景上，則維持原本深藍色不動 */
+    body.night-mode .bg-white .text-brand-900,
+    body.night-mode .bg-white.text-brand-900,
+    body.night-mode .bg-brand-50.text-brand-800 {
+      color: #075985;
+    }
+    body.night-mode .skill-tab:not(.active):hover {
+      background-color: #334155;
+    }
+    body.night-mode .social-link-card {
+      background-color: #0f172a;
+      border-color: #334155;
+      color: #f1f5f9;
+    }
+    body.night-mode .social-link-card:hover {
+      background-color: #1e293b;
+      border-color: #0ea5e9;
+    }

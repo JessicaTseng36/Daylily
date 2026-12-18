@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="./images/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="assets/site.be13fcbf.css" />
+  <link rel="stylesheet" href="assets/tailwind.650f166f.css" />
+  <title>預約檢測｜皮紋與八大智能檢測 | 曾慧青</title>
+  <!-- SEO 基本標籤 -->
+  <meta name="description" content="NeuroPrint AI 皮紋與八大智能檢測：以手機拍攝十指皮紋，AI 辨識紋型並依加德納八大智能產出兒童因材適教與成人職涯適性報告，原始指紋影像分析後即銷毀。" />
+  <meta name="author" content="曾慧青" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://daylily.top/dermatoglyphic" />
+  <link rel="stylesheet" href="assets/dermatoglyphic.1fa5539e.css" />
+</head>
+<body class="text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- 夜晚模式星空閃爍裝飾圖層（僅在 night-mode 顯示，不阻擋任何點擊操作） -->
+  <div id="night-stars-layer" aria-hidden="true"></div>
+
+  <!-- 頂部導覽列（行動版優先，支援漢堡選單開合） -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-2 h-16">
+        <!-- 品牌 / 姓名識別 -->
+        <a href="index.html#top" class="site-logo flex items-center gap-2 rounded-xl px-2 py-1.5 text-slate-900 hover:bg-slate-100 transition touch-target shrink-0 whitespace-nowrap">
+          <img src="data:image/png;base64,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" alt="萱草標誌" width="40" height="40" class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 object-contain" />
+          <div class="leading-tight">
+            <span class="block font-bold text-base tracking-tight whitespace-nowrap">曾慧青</span>
+            <span class="hidden xl:block text-[11px] text-slate-500 whitespace-nowrap">資料庫・APP・AI 開發</span>
+          </div>
+        </a>
+
+        <!-- 桌面版導覽連結（認識我下拉選單＋作品介紹＋預約檢測） -->
+        <nav aria-label="主要導覽" class="hidden md:flex items-center gap-1 lg:gap-2 shrink-0">
+          <div id="about-menu-wrap" class="relative">
+            <button id="about-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="about-menu-panel" class="nav-top inline-flex items-center gap-1 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-brand-700 hover:bg-brand-50 transition whitespace-nowrap">
+              <span>認識我</span>
+              <svg id="about-menu-chevron" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div id="about-menu-panel" role="menu" class="menu-panel hidden absolute left-0 top-full pt-2 w-44 z-50">
+              <div class="menu-panel-inner rounded-xl bg-white border border-slate-200 shadow-lg py-1.5">
+              <a href="index.html#about" role="menuitem" class="block px-4 py-2 text-sm font-medium text-slate-700 hover:text-brand-700 hover:bg-brand-50 transition whitespace-nowrap">學歷技能</a>
+              <a href="index.html#experience" role="menuitem" class="block px-4 py-2 text-sm font-medium text-slate-700 hover:text-brand-700 hover:bg-brand-50 transition whitespace-nowrap">威剛經歷</a>
+              <a href="index.html#incident" role="menuitem" class="block px-4 py-2 text-sm font-medium text-slate-700 hover:text-brand-700 hover:bg-brand-50 transition whitespace-nowrap">危機處理</a>
+              <a href="index.html#ai-growth" role="menuitem" class="block px-4 py-2 text-sm font-medium text-slate-700 hover:text-brand-700 hover:bg-brand-50 transition whitespace-nowrap">AI 進修</a>
+              <a href="index.html#summary" role="menuitem" class="block px-4 py-2 text-sm font-medium text-slate-700 hover:text-brand-700 hover:bg-brand-50 transition whitespace-nowrap">履歷總覽</a>
+              </div>
+            </div>
+          </div>
+          <button type="button" data-nav-placeholder class="nav-top inline-flex items-center gap-1 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-brand-700 hover:bg-brand-50 transition whitespace-nowrap">作品介紹</button>
+          <a href="dermatoglyphic.html" aria-current="page" class="nav-top inline-flex items-center gap-1 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-brand-700 hover:bg-brand-50 transition whitespace-nowrap">預約檢測</a>
+          <a href="contact.html" class="nav-top inline-flex items-center gap-1 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-brand-700 hover:bg-brand-50 transition whitespace-nowrap">聯繫我</a>
+        </nav>
+
+        <!-- 桌面版功能控制按鈕群組 -->
+        <div class="hidden md:flex items-center gap-1.5 shrink-0">
+          <!-- 桌面版晝夜模式切換按鈕 -->
+          <button
+            id="desktop-theme-btn"
+            type="button"
+            aria-pressed="false"
+            aria-label="切換白天或夜晚模式"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-brand-50 hover:border-brand-200 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:text-brand-800 transition touch-target whitespace-nowrap shrink-0"
+          >
+            <span class="theme-icon" aria-hidden="true">☀️</span>
+            <span class="theme-label">白天</span>
+          </button>
+
+          <!-- 桌面版背景音樂控制按鈕 -->
+          <button
+            id="desktop-bgm-btn"
+            type="button"
+            aria-pressed="false"
+            aria-label="播放或暫停背景音樂"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-brand-50 hover:border-brand-200 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:text-brand-800 transition touch-target whitespace-nowrap shrink-0"
+          >
+            <span class="bgm-status-dot w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+            <span class="bgm-label">音樂</span>
+          </button>
+        </div>
+
+        <!-- 行動版選單切換按鈕 -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="開啟或關閉選單"
+          class="md:hidden inline-flex items-center justify-center rounded-xl p-2.5 text-slate-700 hover:bg-slate-100 active:bg-slate-200 transition touch-target shrink-0"
+        >
+          <!-- 漢堡圖示 -->
+          <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <!-- 關閉圖示 -->
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 行動版下拉選單 -->
+    <nav id="mobile-nav" aria-label="行動版導覽" class="md:hidden hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+      <div>
+        <button id="mobile-about-btn" type="button" aria-expanded="false" aria-controls="mobile-about-panel" class="nav-top w-full flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition whitespace-nowrap">
+          <span>認識我</span>
+          <svg id="mobile-about-chevron" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </button>
+        <div id="mobile-about-panel" class="menu-panel hidden ml-4 mt-1 pl-3 border-l-2 border-slate-200 space-y-0.5">
+          <a href="index.html#about" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition whitespace-nowrap">學歷技能</a>
+          <a href="index.html#experience" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition whitespace-nowrap">威剛經歷</a>
+          <a href="index.html#incident" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition whitespace-nowrap">危機處理</a>
+          <a href="index.html#ai-growth" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition whitespace-nowrap">AI 進修</a>
+          <a href="index.html#summary" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition whitespace-nowrap">履歷總覽</a>
+        </div>
+      </div>
+      <button type="button" data-nav-placeholder class="nav-top w-full flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition whitespace-nowrap">作品介紹</button>
+      <a href="dermatoglyphic.html" aria-current="page" class="mobile-nav-link nav-top w-full flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition whitespace-nowrap">預約檢測</a>
+      <a href="contact.html" class="mobile-nav-link nav-top w-full flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition whitespace-nowrap">聯繫我</a>
+      <!-- 行動版晝夜模式與背景音樂控制列 -->
+      <div class="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
+        <button
+          id="mobile-theme-btn"
+          type="button"
+          aria-pressed="false"
+          class="w-full flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-brand-50 px-3 py-2.5 text-sm font-semibold text-slate-700 hover:text-brand-800 transition touch-target whitespace-nowrap"
+        >
+          <span class="theme-icon" aria-hidden="true">☀️</span>
+          <span class="theme-label">白天</span>
+        </button>
+        <button
+          id="mobile-bgm-btn"
+          type="button"
+          aria-pressed="false"
+          class="w-full flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-brand-50 px-3 py-2.5 text-sm font-semibold text-slate-700 hover:text-brand-800 transition touch-target whitespace-nowrap"
+        >
+          <span class="bgm-status-dot w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+          <span class="bgm-label">音樂</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 背景音樂元素（預設不自動播放，由使用者點擊控制，並提供載入/播放錯誤備援） -->
+  <audio id="bg-music" loop preload="metadata">
+    <source src="https://img.ai365.fans/artworks/b62b7793-3829-49e3-94c4-0f27b6f7f46e/0q7r782y3vl.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main id="top">
+    <!-- 皮紋檢測子導覽列 -->
+    <div id="tool-bar" class="sticky top-16 z-30 w-full border-b backdrop-blur">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-3">
+        <button type="button" data-click="navigateTo" data-arg="home" class="flex items-center gap-2 min-w-0 text-left">
+          <svg class="w-5 h-5 text-brand-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+          </svg>
+          <span class="font-bold text-sm text-slate-900 whitespace-nowrap">NeuroPrint <span class="text-brand-700">AI</span></span>
+          <span class="hidden sm:inline text-xs text-slate-500 border-l border-slate-300 pl-2 whitespace-nowrap">皮紋與八大智能檢測系統</span>
+        </button>
+
+        <div id="tool-actions" class="flex items-center gap-2 shrink-0">
+          <div id="nav-guest" class="flex items-center gap-1 sm:gap-2">
+            <button type="button" data-click="scrollToSection" data-arg="tech-section" class="hidden md:inline-block text-sm font-medium text-slate-600 hover:text-brand-700 px-2 py-1 transition">技術應用</button>
+            <button type="button" data-click="scrollToSection" data-arg="privacy-section" class="hidden md:inline-block text-sm font-medium text-slate-600 hover:text-brand-700 px-2 py-1 transition">隱私承諾</button>
+            <button type="button" data-click="openLoginModal" class="bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm transition active:scale-95 whitespace-nowrap">立即登入 / 檢測</button>
+          </div>
+          <div id="nav-user" class="hidden flex items-center gap-1.5 sm:gap-2">
+            <button type="button" data-click="navigateTo" data-arg="profile" class="text-xs sm:text-sm font-medium text-slate-600 hover:text-brand-700 px-2 py-1.5 rounded-lg hover:bg-brand-50 transition whitespace-nowrap">個人資料</button>
+            <button type="button" data-click="navigateTo" data-arg="upload" class="text-xs sm:text-sm font-medium text-slate-600 hover:text-brand-700 px-2 py-1.5 rounded-lg hover:bg-brand-50 transition whitespace-nowrap">皮紋檢測</button>
+            <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200">
+              <span class="w-2 h-2 rounded-full bg-accent-500"></span>
+              <span id="nav-nickname" class="text-xs font-bold text-slate-700 max-w-[6rem] truncate">訪客</span>
+            </div>
+            <button type="button" data-click="logout" class="text-xs text-slate-500 hover:text-rose-600" title="登出">登出</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 視圖 1: 首頁 ==================== -->
+    <section id="view-home" class="block">
+      <!-- 主視覺 -->
+      <div class="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-slate-900 text-white">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-brand-500/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-accent-500/15 blur-3xl"></div>
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-medium text-brand-100">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-500 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-accent-500"></span>
+            </span>
+            <span>AI 電腦視覺 × 多元智能心理學</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            解碼先天大腦潛能，<br class="hidden sm:inline" />找到最適合的<span class="text-brand-100 underline decoration-accent-500/80 decoration-4 underline-offset-4">學習路徑與職涯方向</span>
+          </h1>
+          <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-3xl">
+            無需專業採集儀器，只需手機拍攝十指皮紋。透過深度學習 AI 即時辨識紋型特徵，結合加德納八大智能理論，為兒童打造「因材適教」指南，為成人規劃「適能適用」藍圖。
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button type="button" data-click="openLoginModal" class="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-500 hover:bg-accent-600 active:scale-[0.99] text-white font-bold px-6 py-3.5 text-base shadow-lg shadow-emerald-950/30 transition touch-target">
+              免費開始 AI 皮紋分析
+            </button>
+            <button type="button" data-click="scrollToSection" data-arg="audience-section" class="inline-flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-5 py-3.5 text-sm sm:text-base transition touch-target">
+              了解報告能帶來什麼幫助
+            </button>
+            <a href="contact.html?topic=%E9%A0%90%E7%B4%84%E7%9A%AE%E7%B4%8B%E6%AA%A2%E6%B8%AC" class="inline-flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-brand-100 font-semibold px-4 py-3.5 text-sm transition touch-target">
+              預約真人諮詢
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 雙軌受眾價值 -->
+      <div id="audience-section" class="scroll-mt-28 py-14 sm:py-18 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="reveal-item space-y-8">
+          <div class="border-l-4 border-brand-600 pl-4 sm:pl-5">
+            <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-brand-700">Who Benefits</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">分析結果能為您帶來什麼幫助？</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2">系統依據您的年齡自動切換專屬解析模型，提供精準可落地的行動建議</p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-28 h-28 bg-amber-100/50 rounded-bl-full"></div>
+              <div class="relative">
+                <span class="inline-block px-3 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold mb-4">18 歲以下 • 兒童與青少年模式</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">因材適教：發掘孩子天賦與學習風格</h3>
+                <p class="text-slate-600 text-sm mb-5 leading-relaxed">每個孩子接收資訊的方式不同。避免盲目補習與無效說教，順應先天大腦優勢進行啟發。</p>
+                <ul class="space-y-3 text-sm text-slate-700">
+                  <li class="flex items-start gap-2.5"><span class="text-amber-500 font-bold">✓</span><span><strong>先天學習管道識別</strong>：精準判斷孩子屬於「視覺型、聽覺型或體覺操作型」。</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-amber-500 font-bold">✓</span><span><strong>親子溝通與教養密碼</strong>：了解孩子是「目標導向（斗紋）」或「鼓勵陪伴型（箕紋）」。</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-amber-500 font-bold">✓</span><span><strong>才藝與學科培養建議</strong>：依據八大智能分數排序，規劃最適合的課外探索方向。</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-28 h-28 bg-brand-100/50 rounded-bl-full"></div>
+              <div class="relative">
+                <span class="inline-block px-3 py-1 rounded-lg bg-brand-100 text-brand-800 text-xs font-bold mb-4">18 歲以上 • 成人與職場模式</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">適能適用：精準定位適合的職業賽道</h3>
+                <p class="text-slate-600 text-sm mb-5 leading-relaxed">在求職、轉職或團隊協作中感到迷惘？透過客觀的先天智能結構，找到能讓您發光發熱的舞台。</p>
+                <ul class="space-y-3 text-sm text-slate-700">
+                  <li class="flex items-start gap-2.5"><span class="text-brand-700 font-bold">✓</span><span><strong>高契合度職業領域推薦</strong>：結合前三大優勢智能，匹配最適合的職務角色（如策略、研發、公關）。</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-brand-700 font-bold">✓</span><span><strong>職場溝通與決策風格</strong>：解析您在高壓環境下的反應模式與思考盲點。</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-brand-700 font-bold">✓</span><span><strong>第二專長與自我提升指南</strong>：針對潛在優勢智能提供高效的成人學習策略。</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 技術應用 -->
+      <div id="tech-section" class="scroll-mt-28 relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-slate-900 text-white py-14 sm:py-18 lg:py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto reveal-item space-y-8">
+          <div class="border-l-4 border-accent-500 pl-4 sm:pl-5">
+            <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-emerald-300">Core Technology</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">AI 電腦視覺與皮紋科學的技術應用</h2>
+            <p class="text-sm sm:text-base text-slate-300 mt-2">將傳統需要專業光學儀器與人工判讀的皮紋學，轉化為人人隨手可用的雲端 AI 服務</p>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-white/10 backdrop-blur border border-white/15 p-5 sm:p-6">
+              <div class="w-9 h-9 rounded-lg bg-brand-500/30 text-brand-100 flex items-center justify-center font-bold text-sm mb-4">01</div>
+              <h3 class="font-bold text-lg mb-2">影像增強與紋線提取</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">採用自適應直方圖均衡化與 Gabor 濾波演算法，即使是一般手機鏡頭在室內光源下拍攝的照片，也能清晰還原脊線（Ridge）流向與中心點。</p>
+            </div>
+            <div class="rounded-2xl bg-white/10 backdrop-blur border border-white/15 p-5 sm:p-6">
+              <div class="w-9 h-9 rounded-lg bg-brand-500/30 text-brand-100 flex items-center justify-center font-bold text-sm mb-4">02</div>
+              <h3 class="font-bold text-lg mb-2">CNN 深度學習紋型分類</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">透過卷積神經網路精準辨識同心圓斗、螺旋斗、雙箕斗、正箕紋、反箕紋與弧紋等超過 10 種細分紋型，辨識準確率與一致性遠超人工肉眼判讀。</p>
+            </div>
+            <div class="rounded-2xl bg-white/10 backdrop-blur border border-white/15 p-5 sm:p-6">
+              <div class="w-9 h-9 rounded-lg bg-accent-500/30 text-emerald-200 flex items-center justify-center font-bold text-sm mb-4">03</div>
+              <h3 class="font-bold text-lg mb-2">神經心理學權重映射</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">依據大腦皮質區域與十指神經反射對應原理，將左右手十指紋型與紋量特徵映射至加德納八大智能維度，產出量化雷達圖。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 隱私承諾 -->
+      <div id="privacy-section" class="scroll-mt-28 py-14 sm:py-18 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="reveal-item space-y-8">
+          <div class="border-l-4 border-accent-600 pl-4 sm:pl-5">
+            <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-accent-600">Privacy by Design</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">不收集敏感個資、皮紋去識別化</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2">我們深知生物特徵的敏感性。您的指紋照片僅作為 AI 演算的瞬時分析基礎，絕不留存。</p>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-4 text-sm">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <strong class="text-accent-600 block mb-1.5">1. 零原始影像留存</strong>
+              <span class="text-slate-600 leading-relaxed">皮紋照片上傳至伺服器記憶體完成 AI 紋型辨識後，毫秒內立即銷毀，硬碟與雲端絕不存檔。</span>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <strong class="text-accent-600 block mb-1.5">2. 紋型完全去識別化</strong>
+              <span class="text-slate-600 leading-relaxed">資料庫僅保留抽象分類代碼（如「正箕紋」、「斗紋」），完全無法逆向還原指紋圖像。</span>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <strong class="text-accent-600 block mb-1.5">3. 匿名系統 ID 關聯</strong>
+              <span class="text-slate-600 leading-relaxed">無需輸入真實姓名或身分證字號，僅透過系統隨機分發的 UserID 綁定分析報告。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 行動呼籲：連回聯繫我 -->
+      <div class="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pb-14 sm:pb-18 lg:pb-20">
+        <div class="reveal-item rounded-2xl bg-brand-900 text-white p-6 sm:p-8 lg:p-10 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-brand-100">Book a Session</span>
+            <h2 class="text-xl sm:text-2xl font-bold mt-1">想由真人為您解說報告？</h2>
+            <p class="text-sm sm:text-base text-slate-200 mt-2 leading-relaxed">留下聯繫方式並選擇「預約皮紋檢測」，我將盡快與您聯繫安排時間。</p>
+          </div>
+          <a href="contact.html?topic=%E9%A0%90%E7%B4%84%E7%9A%AE%E7%B4%8B%E6%AA%A2%E6%B8%AC" class="inline-flex items-center justify-center rounded-xl bg-accent-500 hover:bg-accent-600 text-white font-bold px-6 py-3.5 text-base shadow-lg shadow-emerald-950/30 transition touch-target shrink-0">
+            前往預約
+          </a>
+        </div>
+      </div>
+    </section>
+
+<!-- ==================== 視圖 2: 個人資料編輯 (Profile Setup) ==================== -->
+    <section id="view-profile" class="hidden max-w-2xl mx-auto px-4 sm:px-6 py-10">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">個人資料設定</h2>
+            <p class="text-xs text-slate-500 mt-1">請確認年齡資訊，系統將依此決定「兒童學習版」或「成人職涯版」分析模型</p>
+          </div>
+          <span class="px-2.5 py-1 bg-brand-50 text-brand-700 text-xs font-bold rounded-md">步驟 1 / 2</span>
+        </div>
+
+        <form id="profile-form" class="space-y-5">
+          <!-- UserID (系統分發，Readonly) -->
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+              UserID (系統自動分發 • 唯讀去識別化代碼)
+            </label>
+            <div class="relative">
+              <input type="text" id="input-userid" readonly
+                class="w-full bg-slate-100 text-slate-500 font-mono text-sm px-4 py-2.5 rounded-xl border border-slate-200 cursor-not-allowed select-all" />
+              <span class="absolute right-3 top-2.5 text-xs bg-slate-200 text-slate-600 px-2 py-0.5 rounded font-medium">Readonly</span>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <!-- 暱稱 -->
+            <div>
+              <label for="input-nickname" class="block text-sm font-bold text-slate-700 mb-1.5">暱稱 <span class="text-rose-500">*</span></label>
+              <input type="text" id="input-nickname" required placeholder="請輸入顯示暱稱（可使用化名）"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-600 outline-none text-sm transition" />
+            </div>
+
+            <!-- 年齡 -->
+            <div>
+              <label for="input-age" class="block text-sm font-bold text-slate-700 mb-1.5">年齡 <span class="text-rose-500">*</span></label>
+              <input type="number" id="input-age" required min="1" max="120" placeholder="例如：8 或 28"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-600 outline-none text-sm transition" />
+              <p id="age-mode-hint" class="text-xs mt-1.5 font-medium text-brand-700">請輸入年齡以匹配分析模式</p>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <!-- 性別 -->
+            <div>
+              <label for="input-gender" class="block text-sm font-bold text-slate-700 mb-1.5">性別 <span class="text-rose-500">*</span></label>
+              <select id="input-gender" required
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-600 outline-none text-sm bg-white transition">
+                <option value="male">男性 (Male)</option>
+                <option value="female">女性 (Female)</option>
+                <option value="other">其他 / 不願透露</option>
+              </select>
+            </div>
+
+            <!-- 聯絡方式 -->
+            <div>
+              <label for="input-contact" class="block text-sm font-bold text-slate-700 mb-1.5">聯絡方式 <span class="text-slate-400 font-normal">(選填)</span></label>
+              <input type="text" id="input-contact" placeholder="Email 或手機號碼（AES-256 加密保護）"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-600 outline-none text-sm transition" />
+            </div>
+          </div>
+
+          <div class="pt-4 flex flex-col sm:flex-row items-center justify-end gap-3 border-t border-slate-100">
+            <button type="submit" class="w-full sm:w-auto px-6 py-3 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl shadow-sm transition">
+              儲存資料並前往上傳皮紋 →
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 3: 皮紋採集與上傳 (Fingerprint Upload) ==================== -->
+    <section id="view-upload" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-10">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-5 mb-6 gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-xl font-bold text-slate-900">十指皮紋採集與 AI 辨識</h2>
+              <span id="upload-mode-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-100 text-brand-700">成人職涯模式</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">請依序點擊下方手指卡片上傳或拍攝清晰指腹照片（支援單指測試或十指完整上傳）</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" data-click="autoFillDemoFingerprints" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition">
+              ⚡ 一鍵載入範例十指皮紋 (測試用)
+            </button>
+          </div>
+        </div>
+
+        <!-- 隱藏的共用檔案選擇器 -->
+        <input type="file" id="finger-file-input" accept="image/*" capture="environment" class="hidden" />
+
+        <!-- 左手與右手採集網格 -->
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+          <!-- 左手 -->
+          <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200/80">
+            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-brand-700 text-white text-xs flex items-center justify-center">L</span>
+              左手五指 (Left Hand)
+            </h3>
+            <div id="left-hand-grid" class="grid grid-cols-5 gap-2 sm:gap-3"></div>
+          </div>
+
+          <!-- 右手 -->
+          <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200/80">
+            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-accent-600 text-white text-xs flex items-center justify-center">R</span>
+              右手五指 (Right Hand)
+            </h3>
+            <div id="right-hand-grid" class="grid grid-cols-5 gap-2 sm:gap-3"></div>
+          </div>
+        </div>
+
+        <!-- 隱私提醒與送出按鈕 -->
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3 text-xs text-slate-600">
+            <span class="text-emerald-600 text-lg">🔒</span>
+            <span>傳輸採 TLS 1.3 加密。AI 伺服器提取紋型代碼後將<strong>立即銷毀原始照片</strong>，絕不保留生物影像。</span>
+          </div>
+          <div class="flex items-center gap-3 w-full sm:w-auto">
+            <span id="upload-counter" class="text-xs font-bold text-slate-500 whitespace-nowrap">已上傳 0 / 10 指</span>
+            <button id="btn-submit-ai" data-click="startAIAnalysis" class="w-full sm:w-auto px-6 py-3 bg-brand-700 hover:bg-brand-800 disabled:bg-slate-300 text-white font-bold rounded-xl shadow-md transition whitespace-nowrap">
+              送出至 AI 伺服器分析
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 4: AI 辨識 Loading 動畫 ==================== -->
+    <section id="view-analyzing" class="hidden max-w-xl mx-auto px-4 py-16 text-center">
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200 p-8 sm:p-10">
+        <div class="relative w-24 h-24 mx-auto mb-6 rounded-2xl bg-brand-50 border-2 border-brand-100 flex items-center justify-center overflow-hidden">
+          <svg class="w-12 h-12 text-brand-700" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+          </svg>
+          <div class="absolute left-0 right-0 h-1 bg-cyan-400 shadow-[0_0_10px_#22d3ee] animate-scan"></div>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 mb-2">AI 正在進行皮紋特徵提取與推論</h3>
+        <p id="ai-step-text" class="text-sm text-brand-700 font-medium mb-6">正在建立 TLS 1.3 加密通道並上傳記憶體緩衝區...</p>
+        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+          <div id="ai-progress-bar" class="bg-gradient-to-r from-brand-700 to-accent-500 h-2.5 rounded-full transition-all duration-500 w-[15%]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 5: 八大智能分析報告 (Analysis Report) ==================== -->
+    <section id="view-report" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <!-- 報告頂部狀態列 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="report-target-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-800">成人職涯適性報告</span>
+            <span class="text-xs font-mono text-slate-400" id="report-meta-id">UserID: USR-000000</span>
+          </div>
+          <h2 class="text-2xl font-black text-slate-900"><span id="report-nickname">使用者</span> 的皮紋與八大智能檢測報告</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-right hidden sm:block">
+            <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+              ✓ 原始指紋影像已銷毀 (去識別化完成)
+            </span>
+          </div>
+          <button data-click="navigateTo" data-arg="upload" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
+            重新採集檢測
+          </button>
+        </div>
+      </div>
+
+      <!-- 核心分析內容區 -->
+      <div class="grid lg:grid-cols-12 gap-6">
+        <!-- 左側：八大智能雷達圖 -->
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-lg text-slate-900 mb-1">八大智能先天潛能分佈圖</h3>
+            <p class="text-xs text-slate-500 mb-4">依據十指 AI 辨識紋型與神經心理權重計算</p>
+            <div class="relative w-full aspect-square max-w-[340px] mx-auto">
+              <canvas id="miRadarChart"></canvas>
+            </div>
+          </div>
+          <div id="top-intelligences-badges" class="mt-6 pt-4 border-t border-slate-100">
+            <!-- JS 動態填入前三名智能 -->
+          </div>
+        </div>
+
+        <!-- 右側：十指紋型代碼與分齡客製化建議 -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- 去識別化十指紋型結果表 -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-base text-slate-900">AI 辨識紋型代碼（已去除生物影像）</h3>
+              <span class="text-xs text-slate-400">僅保留符號特徵供分析使用</span>
+            </div>
+            <div id="detected-patterns-grid" class="grid grid-cols-5 gap-2 text-center text-xs">
+              <!-- JS 動態生成十指辨識結果 -->
+            </div>
+          </div>
+
+          <!-- 分齡客製化解析卡片 (兒童因材適教 vs 成人適能適用) -->
+          <div id="tailored-advice-container" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <!-- JS 依據 age < 18 或 >= 18 動態渲染 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  
+<!-- ==================== 登入與 QR Code Modal ==================== -->
+  <div id="login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative animate-fade-in">
+      <button data-click="closeLoginModal" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 p-1">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="text-center mb-6">
+        <h3 class="text-xl font-bold text-slate-900">登入 NeuroPrint AI</h3>
+        <p class="text-xs text-slate-500 mt-1">無需密碼，系統將自動配發去識別化專屬 UserID</p>
+      </div>
+
+      <!-- 登入方式切換 Tabs -->
+      <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-6 text-xs font-bold">
+        <button id="tab-oauth" data-click="switchLoginTab" data-arg="oauth" class="py-2 rounded-lg bg-white text-brand-700 shadow-sm transition">
+          社群帳號快速登入
+        </button>
+        <button id="tab-qr" data-click="switchLoginTab" data-arg="qr" class="py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">
+          QR Code 跨裝置登入
+        </button>
+      </div>
+
+      <!-- Tab 1: Google / FB 登入 -->
+      <div id="panel-oauth" class="space-y-3">
+        <button data-click="simulateLogin" data-arg="Google" class="w-full flex items-center justify-center gap-3 py-3 px-4 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm rounded-xl border border-slate-300 shadow-sm transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          使用 Google 帳號繼續
+        </button>
+
+        <button data-click="simulateLogin" data-arg="Facebook" class="w-full flex items-center justify-center gap-3 py-3 px-4 bg-[#1877F2] hover:bg-[#166fe5] text-white font-bold text-sm rounded-xl shadow-sm transition">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          使用 Facebook 帳號繼續
+        </button>
+      </div>
+
+      <!-- Tab 2: QR Code 跨裝置登入 -->
+      <div id="panel-qr" class="hidden text-center">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-4 inline-block">
+          <!-- 模擬動態生成的 SVG QR Code -->
+          <svg id="qr-svg" class="w-40 h-40 mx-auto text-slate-800" viewBox="0 0 100 100" fill="currentColor">
+            <rect x="10" y="10" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+            <rect x="17" y="17" width="11" height="11"/>
+            <rect x="65" y="10" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+            <rect x="72" y="17" width="11" height="11"/>
+            <rect x="10" y="65" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+            <rect x="17" y="72" width="11" height="11"/>
+            <!-- 隨機資料點 -->
+            <rect x="45" y="12" width="6" height="6"/><rect x="45" y="24" width="6" height="12"/>
+            <rect x="12" y="45" width="12" height="6"/><rect x="30" y="45" width="18" height="6"/>
+            <rect x="55" y="45" width="6" height="18"/><rect x="68" y="45" width="10" height="6"/>
+            <rect x="84" y="45" width="6" height="12"/><rect x="45" y="68" width="12" height="6"/>
+            <rect x="65" y="65" width="12" height="12"/><rect x="82" y="72" width="8" height="18"/>
+            <rect x="45" y="82" width="14" height="8"/>
+          </svg>
+          <p class="text-[11px] font-mono text-slate-400 mt-2">Session Token: <span id="qr-token-text">QR-8921-SYNC</span></p>
+        </div>
+        <p class="text-xs text-slate-600 mb-4">請使用手機掃描上方 QR Code，即可同步手機相機拍照與電腦瀏覽報告</p>
+        <button data-click="simulateLogin" data-arg="QR Code 掃碼" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm transition">
+          📱 模擬手機已完成掃碼授權
+        </button>
+      </div>
+
+      <p class="text-[11px] text-slate-400 text-center mt-5">
+        登入即表示您同意本系統之「零生物影像留存」與「去識別化隱私保護策略」
+      </p>
+    </div>
+  </div>
+
+    </main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-4 text-xs sm:text-sm">
+      <p>社群帳號：tseng.wing.xuan</p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="https://www.facebook.com/tseng.wing.xuan/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Facebook</a>
+        <a href="https://www.linkedin.com/in/tsengwingxuan/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">LinkedIn</a>
+        <a href="https://www.instagram.com/tseng.wing.xuan/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram</a>
+        <button type="button" data-copy-line="@anego-zong" class="copy-line-btn hover:text-white transition">LINE: @anego-zong</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 自訂訊息提示列（取代瀏覽器 alert） -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-[90vw] rounded-xl bg-slate-900 text-white px-4 py-3 text-sm font-medium shadow-lg border border-slate-700 transition"
+  >
+    <span id="toast-message"></span>
+  </div>
+
+  <script src="assets/site.0882b76b.js" defer></script>
+  <script src="assets/vendor/chart.min.fbc45926.js" defer></script>
+  <script src="assets/dermatoglyphic.9b62cbb3.js" defer></script>
+</body>
+</html>

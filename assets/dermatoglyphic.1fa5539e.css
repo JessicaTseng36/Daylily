@@ -1,0 +1,100 @@
+    /* ===== 皮紋檢測頁專用樣式 ===== */
+    @keyframes scanline {
+      0% { top: 0%; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+    .animate-scan {
+      animation: scanline 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .finger-card.uploaded {
+      border-color: #10b981;
+      background-color: #ecfdf5;
+    }
+    body:not(.night-mode) #tool-bar {
+      background-color: rgba(250, 250, 232, 0.94);
+      border-color: #e6e4c8;
+    }
+    body.night-mode #tool-bar {
+      background-color: rgba(11, 17, 32, 0.94);
+      border-color: #1e293b;
+    }
+    body.night-mode main .bg-white {
+      background-color: #0f172a;
+      border-color: #1e293b;
+    }
+    body.night-mode main .bg-slate-50,
+    body.night-mode main .bg-slate-50\/70 {
+      background-color: #131d33;
+      border-color: #263552;
+    }
+    body.night-mode main .bg-slate-100 {
+      background-color: #1e293b;
+    }
+    body.night-mode main .border-slate-100,
+    body.night-mode main .border-slate-200,
+    body.night-mode main .border-slate-200\/80,
+    body.night-mode main .border-slate-300 {
+      border-color: #263552;
+    }
+    body.night-mode main .text-slate-800,
+    body.night-mode main .text-slate-700 {
+      color: #e2e8f0;
+    }
+    body.night-mode main .text-slate-500,
+    body.night-mode main .text-slate-400 {
+      color: #94a3b8;
+    }
+    body.night-mode main .bg-amber-50\/70,
+    body.night-mode main .bg-amber-100,
+    body.night-mode main .bg-amber-100\/50 {
+      background-color: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+    body.night-mode main .text-amber-800,
+    body.night-mode main .text-amber-900 {
+      color: #fcd34d;
+    }
+    body.night-mode main .bg-brand-50,
+    body.night-mode main .bg-brand-50\/70,
+    body.night-mode main .bg-brand-100,
+    body.night-mode main .bg-brand-100\/50 {
+      background-color: rgba(14, 165, 233, 0.15);
+      border-color: rgba(14, 165, 233, 0.3);
+    }
+    body.night-mode main .bg-emerald-50 {
+      background-color: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+    body.night-mode main .text-emerald-700,
+    body.night-mode main .text-emerald-800 {
+      color: #6ee7b7;
+    }
+    body.night-mode main .finger-card.uploaded {
+      background-color: rgba(16, 185, 129, 0.12);
+      border-color: #10b981;
+    }
+    body.night-mode main .finger-card:not(.uploaded) {
+      background-color: #131d33;
+      border-color: #334155;
+    }
+    body.night-mode main .border-brand-100 {
+      border-color: rgba(14, 165, 233, 0.3);
+    }
+    body.night-mode main input,
+    body.night-mode main select,
+    body.night-mode main textarea {
+      background-color: #1e293b;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+    body.night-mode main input[readonly] {
+      color: #94a3b8;
+    }
+    body.night-mode main button.bg-slate-100:hover {
+      background-color: #334155;
+    }
+    body.night-mode main .bg-white .text-brand-900 {
+      color: #bae6fd;
+    }
