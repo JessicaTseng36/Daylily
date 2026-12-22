@@ -6,7 +6,7 @@
        * 初始化「與我聯繫」平滑聚焦與線上表單驗證送出（串接 Google Apps Script 寫入 Google 試算表）
        */
       function initContactForm() {
-        const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzA6Q2qAwuEE5QRZ-YIC5c41koCoUM7F1v3xdbs0swiKLAMtK6aYwBRCFqNTossiyedyw/exec';
+        const openedAt = Date.now();
         const heroBtn = document.getElementById('hero-contact-btn');
         const form = document.getElementById('contact-form');
         const nameInput = document.getElementById('visitor-name');
@@ -78,92 +78,23 @@
               return;
             }
 
-            const payload = {
-              submittedAt: new Date().toISOString(),
-              name: nameVal,
-              contact: contactVal,
-              topic: topicVal,
-              message: messageVal,
-              sourcePage: window.location.href
-            };
-
-            // 儲存於 localStorage 作為訪客本機留言備份
-            try {
-              const savedList = JSON.parse(localStorage.getItem('tseng_contact_inquiries') || '[]');
-              savedList.push(payload);
-              localStorage.setItem('tseng_contact_inquiries', JSON.stringify(savedList));
-            } catch (storageErr) {
-              console.warn('無法寫入 localStorage：', storageErr);
-            }
-
+            const trap = document.getElementById('visitor-website');
+            const payload = { name: nameVal, contact: contactVal, topic: topicVal, message: messageVal,
+              website: trap ? trap.value : '', elapsed: Date.now() - openedAt };
             setSubmittingState(true);
-
-            // 先嘗試標準 fetch 讀取 GAS JSON 回應；若遇到跨來源重新導向或 /dev 權限限制導致 Failed to fetch，
-            // 改以 no-cors 模式送出並提示部署權限檢查，避免瀏覽器直接中斷表單提交流程。
-            fetch(GAS_WEB_APP_URL, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'text/plain;charset=utf-8'
-              },
-              body: JSON.stringify(payload)
-            })
-              .then(function (response) {
-                if (!response.ok) {
-                  throw new Error('HTTP 狀態碼異常：' + response.status);
-                }
-                return response.text();
-              })
-              .then(function (rawText) {
-                try {
-                  const result = JSON.parse(rawText);
-                  if (result && result.success === false) {
-                    throw new Error(result.error || '試算表寫入失敗');
-                  }
-                } catch (parseErr) {
-                  // 若回應非標準 JSON 但 HTTP 200，視為已送達
-                }
-
+            fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+              .then(function (res) { return res.json(); })
+              .then(function (result) {
+                if (!result.success) { showToast(result.error || '送出失敗，請稍後再試'); return; }
                 if (successBox && successDetail) {
-                  successDetail.textContent =
-                    '姓名：' + nameVal + ' ｜ 聯繫方式：' + contactVal + ' ｜ 主題：' + topicVal + '（已同步寫入 Google 試算表）';
+                  successDetail.textContent = '姓名：' + nameVal + ' ｜ 主題：' + topicVal;
                   successBox.classList.remove('hidden');
                 }
-
                 form.reset();
-                showToast('聯繫資訊已成功寫入 Google 試算表！');
+                showToast('聯繫資訊已送出');
               })
-              .catch(function (fetchErr) {
-                console.warn('標準 fetch 請求受限，嘗試以 no-cors 發送：', fetchErr);
-                return fetch(GAS_WEB_APP_URL, {
-                  method: 'POST',
-                  mode: 'no-cors',
-                  headers: {
-                    'Content-Type': 'text/plain;charset=utf-8'
-                  },
-                  body: JSON.stringify(payload)
-                })
-                  .then(function () {
-                    if (successBox && successDetail) {
-                      successDetail.textContent =
-                        '姓名：' + nameVal + ' ｜ 聯繫方式：' + contactVal + ' ｜ 主題：' + topicVal + '（已送出至 GAS；若試算表未新增資料，請確認 Web App 已部署為 /exec 且「誰可以存取」設為「所有人」）';
-                      successBox.classList.remove('hidden');
-                    }
-                    form.reset();
-                    showToast('已送出聯繫資訊至 GAS（若未寫入請檢查 /exec 部署與「所有人」權限）');
-                  })
-                  .catch(function (noCorsErr) {
-                    console.error('no-cors 發送亦失敗：', noCorsErr);
-                    if (successBox && successDetail) {
-                      successDetail.textContent =
-                        '姓名：' + nameVal + ' ｜ 聯繫方式：' + contactVal + ' ｜ 主題：' + topicVal + '（雲端寫入未完成，已暫存於本機紀錄）';
-                      successBox.classList.remove('hidden');
-                    }
-                    showToast('雲端寫入未完成，請確認 GAS 權限或稍後再試');
-                  });
-              })
-              .finally(function () {
-                setSubmittingState(false);
-              });
+              .catch(function () { showToast('送出失敗，請稍後再試'); })
+              .finally(function () { setSubmittingState(false); });
           } catch (err) {
             console.error('送出聯繫表單時發生錯誤：', err);
             setSubmittingState(false);

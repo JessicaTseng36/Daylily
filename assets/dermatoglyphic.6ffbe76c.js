@@ -222,11 +222,11 @@
     function autoFillDemoFingerprints() {
       const svgFingerprint = "data:image/svg+xml;utf8," + encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
-          <rect width="100" height="100" fill="#064e3b"/>
-          <circle cx="50" cy="50" r="36" fill="none" stroke="#34d399" stroke-width="3" stroke-dasharray="14 6"/>
-          <circle cx="50" cy="50" r="26" fill="none" stroke="#34d399" stroke-width="3" stroke-dasharray="18 5"/>
-          <circle cx="50" cy="50" r="16" fill="none" stroke="#34d399" stroke-width="3"/>
-          <circle cx="50" cy="50" r="6" fill="#34d399"/>
+          <rect width="100" height="100" fill="#4a3015"/>
+          <circle cx="50" cy="50" r="36" fill="none" stroke="#dfb482" stroke-width="3" stroke-dasharray="14 6"/>
+          <circle cx="50" cy="50" r="26" fill="none" stroke="#dfb482" stroke-width="3" stroke-dasharray="18 5"/>
+          <circle cx="50" cy="50" r="16" fill="none" stroke="#dfb482" stroke-width="3"/>
+          <circle cx="50" cy="50" r="6" fill="#dfb482"/>
         </svg>`
       );
 
@@ -338,7 +338,7 @@
       }
       const isNight = document.body.classList.contains('night-mode');
       const gridColor = isNight ? 'rgba(148, 163, 184, 0.28)' : 'rgba(100, 116, 139, 0.2)';
-      const labelColor = isNight ? '#e2e8f0' : '#334155';
+      const labelColor = isNight ? '#efe0d0' : '#4a3929';
       state.radarChartInstance = new Chart(ctx, {
         type: 'radar',
         data: {
