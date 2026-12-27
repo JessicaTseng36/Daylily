@@ -1,0 +1,11 @@
+{
+  "name": "daylily",   // 改成 Cloudflare 後台上的 Worker 名稱
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "keep_vars": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}
