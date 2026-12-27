@@ -98,3 +98,7 @@
 - **LinkedIn**：[anegozong](https://www.linkedin.com/in/anegozong)
 - **Instagram**：[@jessica_tseng64](https://www.instagram.com/jessica_tseng64?dmpr=NmM3ajhscXpxcXFi&utm_source=qr)
 - **LINE ID**：`@anego-zong`
+
+
+## DEV server precess
+- npx wrangler pages dev .

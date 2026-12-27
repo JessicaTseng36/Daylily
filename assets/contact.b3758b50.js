@@ -42,6 +42,46 @@
 
         if (!form) return;
 
+        // 欄位規則需與 functions/api/contact.js 一致
+        const rules = [
+          [nameInput, function (v) {
+            return !v ? '請輸入姓名或稱呼' : (v.length < 2 ? '姓名至少 2 個字' : '');
+          }],
+          [contactInput, function (v) {
+            if (!v) return '請輸入 Email、電話或 LINE ID';
+            const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || /^\+?[\d\- ]{8,18}$/.test(v) || /^@?[A-Za-z0-9._-]{4,30}$/.test(v);
+            return ok ? '' : '格式不正確。例如 name@example.com、0912-345-678，或 4 至 30 字的 LINE ID';
+          }],
+          [messageInput, function (v) {
+            if (v.length < 10) return '留言至少 10 個字（目前 ' + v.length + ' 個字）';
+            return (v.match(/https?:\/\/|www\./gi) || []).length > 1 ? '留言最多附 1 個網址' : '';
+          }]
+        ];
+
+        function check(input, rule) {
+          const text = rule((input.value || '').trim());
+          let note = document.getElementById(input.id + '-error');
+          if (!note) {
+            note = document.createElement('span');
+            note.id = input.id + '-error';
+            note.setAttribute('role', 'alert');
+            note.className = 'block mt-1 text-sm font-semibold text-rose-600';
+            input.insertAdjacentElement('afterend', note);
+            input.setAttribute('aria-describedby', note.id);
+          }
+          note.textContent = text;
+          input.setAttribute('aria-invalid', String(Boolean(text)));
+          input.style.borderColor = text ? '#e11d48' : '';
+          return !text;
+        }
+
+        // 顯示錯誤後，使用者修改時即時更新
+        rules.forEach(function (r) {
+          r[0].addEventListener('input', function () {
+            if (r[0].getAttribute('aria-invalid') === 'true') check(r[0], r[1]);
+          });
+        });
+
         function setSubmittingState(submitting) {
           isSubmitting = submitting;
           if (submitBtn) {
@@ -62,19 +102,10 @@
             const topicVal = (topicInput.value || '').trim();
             const messageVal = (messageInput.value || '').trim();
 
-            if (!nameVal) {
-              showToast('請輸入您的姓名或稱呼');
-              nameInput.focus();
-              return;
-            }
-            if (!contactVal) {
-              showToast('請輸入您的 Email、電話或 LINE ID');
-              contactInput.focus();
-              return;
-            }
-            if (!messageVal) {
-              showToast('請填寫您的留言內容');
-              messageInput.focus();
+            const bad = rules.filter(function (r) { return !check(r[0], r[1]); });
+            if (bad.length) {
+              bad[0][0].focus();
+              showToast('有 ' + bad.length + ' 個欄位需要修正');
               return;
             }
 

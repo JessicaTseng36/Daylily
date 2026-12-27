@@ -17,10 +17,22 @@ export async function onRequestPost({ request, env }) {
   if (!TOPICS.includes(topic)) return reply(false, '主題不正確', 400);
   if (message.length < 10 || message.length > 1000) return reply(false, '留言請填 10 至 1000 字', 400);
   if ((message.match(/https?:\/\/|www\./gi) || []).length > 1) return reply(false, '留言最多附 1 個網址', 400);
-  if (!env.GAS_URL || !env.GAS_SECRET) return reply(false, '表單尚未設定完成', 500);
+  const url = String(env.GAS_URL || '').trim();
+  const secret = String(env.GAS_SECRET || '').trim();
+  const fail = (log, msg) => { console.log('[contact] ' + log); return reply(false, msg || '暫時無法送出，請稍後再試', 502); };
+  if (!url || !secret) return fail('缺少 GAS_URL 或 GAS_SECRET（本機請檢查 .dev.vars）', '表單尚未設定完成');
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) return fail('GAS_URL 格式錯誤，需為 https://script.google.com/.../exec');
+  let status, text;
   try {
-    const r = await fetch(env.GAS_URL, { method: 'POST', body: JSON.stringify({ secret: env.GAS_SECRET, name, contact, topic, message }) });
-    const out = await r.json();
-    return out.success ? reply(true) : reply(false, '暫時無法送出，請稍後再試', 502);
-  } catch { return reply(false, '暫時無法送出，請稍後再試', 502); }
+    const r = await fetch(url, { method: 'POST', body: JSON.stringify({ secret, name, contact, topic, message }) });
+    status = r.status; text = await r.text();
+  } catch (err) { return fail('連不到 Apps Script：' + err.message); }
+  let out;
+  try { out = JSON.parse(text); }
+  catch { return fail('Apps Script 回傳網頁而非 JSON（狀態 ' + status + '）：請確認存取權為「所有人」並已部署新版本'); }
+  if (out.success === true) return reply(true);
+  if (out.reason === 'secret') return fail('密鑰不一致：GAS_SECRET 與指令碼屬性 SECRET 不同');
+  if (out.reason === 'limit') return fail('超過送出頻率限制', '送出太頻繁，請稍後再試');
+  if (out.reason) return fail('Apps Script 寫入失敗：' + out.reason);
+  return fail('回應格式不符，GAS_URL 可能仍是舊版部署');
 }
