@@ -1,4 +1,6 @@
-// /api/np 代理到 GAS，其餘交給靜態檔案。GAS 網址放在 Secret：GAS_URL
+import * as contact from '../functions/api/contact.js';
+
+// /api/np 代理到 GAS，/api/contact 沿用原本的 Pages Function，其餘交給靜態檔案。GAS 網址放在 Secret：GAS_URL
 const reply = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status,
   headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
@@ -26,8 +28,14 @@ async function proxy(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
-    if (new URL(request.url).pathname === '/api/np') return proxy(request, env);
+  async fetch(request, env, ctx) {
+    const path = new URL(request.url).pathname;
+    if (path === '/api/np') return proxy(request, env);
+    if (path === '/api/contact') {
+      const handler = (request.method === 'POST' && contact.onRequestPost) || contact.onRequest;
+      if (!handler) return reply({ ok: false, msg: '不支援的方法' }, 405);
+      return handler({ request, env, params: {}, data: {}, waitUntil: p => ctx.waitUntil(p) });
+    }
     return env.ASSETS.fetch(request);
   }
 };
