@@ -1,0 +1,4 @@
+/* 夜晚模式：聯繫表單送出後的確認區塊 */
+body.night-mode #contact-success-box { background-color: #12291f; border-color: #2f6b52; color: #eafaf1; }
+body.night-mode #contact-success-box p { color: #eafaf1; }
+body.night-mode #contact-success-box button { color: #a7f3d0; }
