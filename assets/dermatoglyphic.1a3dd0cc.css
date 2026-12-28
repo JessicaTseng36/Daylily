@@ -98,3 +98,17 @@
     body.night-mode main .bg-white .text-brand-900 {
       color: #f3dcb8;
     }
+
+    /* ===== 登入視窗 ===== */
+    #login-modal > div { max-height: 92vh; overflow-y: auto; }
+    .np-tabs { display: flex; gap: 4px; margin-bottom: 16px; }
+    .np-tabs button { flex: 1; padding: 8px 4px; font-size: 13px; font-weight: 700; border-bottom: 3px solid transparent; }
+    .np-tabs button[aria-selected="true"] { border-color: #b9813f; color: #8a5a24; }
+    .np-input { display: block; width: 100%; margin: 4px 0 12px; padding: 10px 12px; font-size: 16px; border: 1px solid #cbb8a4; border-radius: 10px; }
+    .np-btn { display: block; width: 100%; margin-top: 8px; padding: 11px; font-size: 14px; font-weight: 700; border: 1px solid #b9813f; border-radius: 10px; }
+    .np-btn.primary { background: #8a5a24; color: #fff; }
+    .np-btn:disabled { opacity: 0.55; }
+    #qr-image { width: 200px; height: 200px; margin: 0 auto; background: #fff; }
+    #qr-code { font-size: 28px; font-weight: 700; letter-spacing: 6px; }
+    #qr-approve { max-width: 420px; margin: 16px auto; padding: 16px; border: 2px solid #b9813f; border-radius: 14px; }
+    body.night-mode .np-tabs button[aria-selected="true"] { color: #f3dcb8; }

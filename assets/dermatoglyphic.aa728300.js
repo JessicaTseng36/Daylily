@@ -82,7 +82,8 @@
 
     // 視圖切換路由
     function navigateTo(viewName) {
-      const views = ['home', 'profile', 'upload', 'analyzing', 'report'];
+      if (viewName !== 'home' && viewName !== 'register' && !state.isLoggedIn) return openLoginModal();
+      const views = ['home', 'register', 'profile', 'upload', 'analyzing', 'report'];
       views.forEach(v => {
         document.getElementById(`view-${v}`).classList.add('hidden');
       });
@@ -110,56 +111,41 @@
 
     // 登入 Modal 控制
     function openLoginModal() {
+      window.NPAuth.resetTabs();
       document.getElementById('login-modal').classList.remove('hidden');
-      document.getElementById('qr-token-text').textContent = 'QR-' + Math.floor(1000 + Math.random() * 9000) + '-SYNC';
     }
 
     function closeLoginModal() {
       document.getElementById('login-modal').classList.add('hidden');
+      window.NPAuth.stopQr();
     }
 
-    function switchLoginTab(tab) {
-      const isOAuth = tab === 'oauth';
-      document.getElementById('panel-oauth').classList.toggle('hidden', !isOAuth);
-      document.getElementById('panel-qr').classList.toggle('hidden', isOAuth);
-
-      document.getElementById('tab-oauth').className = isOAuth
-        ? 'py-2 rounded-lg bg-white text-brand-700 shadow-sm transition'
-        : 'py-2 rounded-lg text-slate-600 hover:text-slate-900 transition';
-      document.getElementById('tab-qr').className = !isOAuth
-        ? 'py-2 rounded-lg bg-white text-brand-700 shadow-sm transition'
-        : 'py-2 rounded-lg text-slate-600 hover:text-slate-900 transition';
-    }
-
-    // 模擬登入並自動分發 Readonly UserID
-    function simulateLogin(provider) {
-      closeLoginModal();
-      const randomHex = Math.random().toString(16).substring(2, 10).toUpperCase();
+    // 由 np-auth.js 在伺服器驗證成功後呼叫
+    function signIn(user, goProfile) {
       state.isLoggedIn = true;
-      state.user.userId = `USR-${randomHex}`;
-      state.user.nickname = provider === 'QR Code 掃碼' ? '行動掃碼用戶' : `${provider} 探索者`;
-
-      // 更新導覽列
+      Object.assign(state.user, { userId: user.userId, nickname: user.nickname,
+        age: user.age || state.user.age, gender: user.gender || state.user.gender, contact: user.contact || '' });
       document.getElementById('nav-guest').classList.add('hidden');
       document.getElementById('nav-user').classList.remove('hidden');
       document.getElementById('nav-nickname').textContent = state.user.nickname;
-
-      // 填入表單預設值
       document.getElementById('input-userid').value = state.user.userId;
       document.getElementById('input-nickname').value = state.user.nickname;
       document.getElementById('input-age').value = state.user.age;
+      document.getElementById('input-gender').value = state.user.gender;
+      document.getElementById('input-contact').value = state.user.contact;
       updateAgeModeBadge();
-
-      showToast(`已透過 ${provider} 登入，系統已分發專屬 ID：${state.user.userId}`, 'success');
-      navigateTo('profile');
+      if (goProfile) navigateTo('profile');
+      else if (!document.getElementById('view-register').classList.contains('hidden')) navigateTo('home');
     }
 
     function logout() {
+      window.NPAuth.signOut();
       state.isLoggedIn = false;
       state.fingerprints = {};
       document.getElementById('nav-guest').classList.remove('hidden');
       document.getElementById('nav-user').classList.add('hidden');
-      showToast('您已安全登出系統', 'info');
+      document.getElementById('profile-form').reset();
+      showToast('您已安全登出系統');
       navigateTo('home');
     }
 
@@ -189,7 +175,8 @@
       state.user.contact = document.getElementById('input-contact').value.trim();
 
       document.getElementById('nav-nickname').textContent = state.user.nickname;
-      showToast('個人資料已儲存（去識別化設定生效）', 'success');
+      window.NPAuth.saveProfile({ nickname: state.user.nickname, age: state.user.age,
+        gender: state.user.gender, contact: state.user.contact });
       navigateTo('upload');
     }
 
@@ -205,6 +192,7 @@
 
       const reader = new FileReader();
       reader.onload = function(e) {
+        state.isDemo = false;
         const randomPattern = PATTERN_TYPES[Math.floor(Math.random() * PATTERN_TYPES.length)];
         state.fingerprints[state.activeFingerKey] = {
           uploaded: true,
@@ -230,6 +218,7 @@
         </svg>`
       );
 
+      state.isDemo = true;
       FINGERS.forEach((f, idx) => {
         state.fingerprints[f.key] = {
           uploaded: true,
@@ -274,8 +263,12 @@
           Object.keys(state.fingerprints).forEach(k => {
             state.fingerprints[k].previewUrl = null;
           });
-          renderAnalysisReport();
+          const scores = renderAnalysisReport();
           navigateTo('report');
+          const patterns = {};
+          Object.keys(state.fingerprints).forEach(k => { patterns[k] = state.fingerprints[k].pattern.label; });
+          window.NPAuth.saveResult({ nickname: state.user.nickname, age: state.user.age,
+            gender: state.user.gender, contact: state.user.contact, demo: !!state.isDemo, patterns, scores });
         }
       }, 650);
     }
@@ -412,6 +405,7 @@
           </div>
         `;
       }
+      return scores;
     }
 
     // 訊息提示（沿用全站共用的提示列）
@@ -431,8 +425,6 @@
       scrollToSection: scrollToSection,
       openLoginModal: openLoginModal,
       closeLoginModal: closeLoginModal,
-      switchLoginTab: switchLoginTab,
-      simulateLogin: simulateLogin,
       logout: logout,
       autoFillDemoFingerprints: autoFillDemoFingerprints,
       startAIAnalysis: startAIAnalysis
@@ -450,4 +442,5 @@
     const fingerFileInput = document.getElementById('finger-file-input');
     if (fingerFileInput) fingerFileInput.addEventListener('change', handleFileSelected);
 
+    window.NPApp = { signIn: signIn, openLogin: openLoginModal, closeLogin: closeLoginModal, go: navigateTo };
 })();

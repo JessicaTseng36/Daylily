@@ -12,7 +12,7 @@
   <meta name="author" content="曾慧青" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://daylily.top/dermatoglyphic" />
-  <link rel="stylesheet" href="assets/dermatoglyphic.1cbfbe0b.css" />
+  <link rel="stylesheet" href="assets/dermatoglyphic.28dc7132.css" />
 </head>
 <body class="text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900">
 
@@ -155,6 +155,7 @@
           <div id="nav-guest" class="flex items-center gap-1 sm:gap-2">
             <button type="button" data-click="scrollToSection" data-arg="tech-section" class="hidden md:inline-block text-sm font-medium text-slate-600 hover:text-brand-700 px-2 py-1 transition">技術應用</button>
             <button type="button" data-click="scrollToSection" data-arg="privacy-section" class="hidden md:inline-block text-sm font-medium text-slate-600 hover:text-brand-700 px-2 py-1 transition">隱私承諾</button>
+            <button type="button" data-click="navigateTo" data-arg="register" class="hidden md:inline-block text-sm font-medium text-slate-600 hover:text-brand-700 px-2 py-1 transition">註冊</button>
             <button type="button" data-click="openLoginModal" class="bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm transition active:scale-95 whitespace-nowrap">立即登入 / 檢測</button>
           </div>
           <div id="nav-user" class="hidden flex items-center gap-1.5 sm:gap-2">
@@ -168,6 +169,14 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <div id="qr-approve" class="hidden" role="region" aria-label="授權電腦登入">
+      <p class="font-bold">讓電腦登入您的帳號？</p>
+      <p class="text-xs mt-1">只在您本人正在操作那台電腦時授權。請輸入電腦畫面上的 4 位數驗證碼。</p>
+      <input id="approve-code" class="np-input" inputmode="numeric" maxlength="4" autocomplete="off" />
+      <button type="button" class="np-btn primary" data-np="approve">授權登入</button>
+      <button type="button" class="np-btn" data-np="approve-cancel">取消</button>
     </div>
 
     <!-- ==================== 視圖 1: 首頁 ==================== -->
@@ -278,21 +287,21 @@
         <div class="reveal-item space-y-8">
           <div class="border-l-4 border-accent-600 pl-4 sm:pl-5">
             <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-accent-600">Privacy by Design</span>
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">不收集敏感個資、皮紋去識別化</h2>
-            <p class="text-sm sm:text-base text-slate-600 mt-2">我們深知生物特徵的敏感性。您的指紋照片僅作為 AI 演算的瞬時分析基礎，絕不留存。</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">指紋照片不上傳、不儲存</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2">我們深知生物特徵的敏感性。您的指紋照片不會離開您的裝置。</p>
           </div>
           <div class="grid sm:grid-cols-3 gap-4 text-sm">
             <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
               <strong class="text-accent-600 block mb-1.5">1. 零原始影像留存</strong>
-              <span class="text-slate-600 leading-relaxed">皮紋照片上傳至伺服器記憶體完成 AI 紋型辨識後，毫秒內立即銷毀，硬碟與雲端絕不存檔。</span>
+              <span class="text-slate-600 leading-relaxed">皮紋照片只在您的瀏覽器中顯示，不會上傳至伺服器，也不會存檔。</span>
             </div>
             <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <strong class="text-accent-600 block mb-1.5">2. 紋型完全去識別化</strong>
-              <span class="text-slate-600 leading-relaxed">資料庫僅保留抽象分類代碼（如「正箕紋」、「斗紋」），完全無法逆向還原指紋圖像。</span>
+              <strong class="text-accent-600 block mb-1.5">2. 只保存紋型類別</strong>
+              <span class="text-slate-600 leading-relaxed">分析紀錄只保存紋型類別（如「正箕紋」、「斗紋」）與分數，不含指紋圖像。</span>
             </div>
             <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <strong class="text-accent-600 block mb-1.5">3. 匿名系統 ID 關聯</strong>
-              <span class="text-slate-600 leading-relaxed">無需輸入真實姓名或身分證字號，僅透過系統隨機分發的 UserID 綁定分析報告。</span>
+              <strong class="text-accent-600 block mb-1.5">3. 系統 ID 關聯</strong>
+              <span class="text-slate-600 leading-relaxed">分析紀錄以系統配發的 UserID 與您的帳號資料連結，無需提供身分證字號。</span>
             </div>
           </div>
         </div>
@@ -313,7 +322,39 @@
       </div>
     </section>
 
-<!-- ==================== 視圖 2: 個人資料編輯 (Profile Setup) ==================== -->
+<!-- ==================== 註冊頁面 ==================== -->
+    <section id="view-register" class="hidden">
+      <div class="np-card bg-white">
+        <h2 class="text-xl font-bold text-slate-900">註冊新帳號</h2>
+        <p class="text-xs text-slate-500 mt-1 mb-4">註冊後系統會自動配發專屬 UserID。標示 * 為必填。</p>
+        <form id="register-form" novalidate>
+          <label for="reg-account">帳號 *（3–30 個英數字，可含 . _ -）</label>
+          <input id="reg-account" class="np-input" type="text" autocomplete="username" autocapitalize="none" maxlength="30" />
+          <label for="reg-password">密碼 *（至少 6 個字）</label>
+          <input id="reg-password" class="np-input" type="password" autocomplete="new-password" maxlength="64" />
+          <label for="reg-confirm">再次輸入密碼 *</label>
+          <input id="reg-confirm" class="np-input" type="password" autocomplete="new-password" maxlength="64" />
+          <label for="reg-nickname">暱稱 *</label>
+          <input id="reg-nickname" class="np-input" type="text" maxlength="30" />
+          <label for="reg-age">受測者年齡 *</label>
+          <input id="reg-age" class="np-input" type="number" min="1" max="120" />
+          <label for="reg-gender">性別</label>
+          <select id="reg-gender" class="np-input">
+            <option value="other">其他 / 不願透露</option>
+            <option value="male">男性</option>
+            <option value="female">女性</option>
+          </select>
+          <label class="np-check"><input id="reg-agree" type="checkbox" /> <span>我同意系統儲存帳號資料、登入紀錄與紋型分析結果；受測者未滿 18 歲時，由家長或監護人註冊並同意。（<a href="/privacy" target="_blank" rel="noopener">隱私權政策</a>）</span></label>
+          <p id="reg-error" role="alert"></p>
+          <button type="submit" class="np-btn primary">建立帳號</button>
+        </form>
+        <button type="button" class="np-btn" data-np="oauth" data-arg="google">使用 Google 帳號註冊</button>
+        <button type="button" class="np-btn" data-np="oauth" data-arg="facebook">使用 Facebook 帳號註冊</button>
+        <button type="button" class="np-btn" data-click="openLoginModal">已有帳號，前往登入</button>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 2: 個人資料編輯 (Profile Setup) ==================== -->
     <section id="view-profile" class="hidden max-w-2xl mx-auto px-4 sm:px-6 py-10">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
         <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
@@ -322,6 +363,11 @@
             <p class="text-xs text-slate-500 mt-1">請確認年齡資訊，系統將依此決定「兒童學習版」或「成人職涯版」分析模型</p>
           </div>
           <span class="px-2.5 py-1 bg-brand-50 text-brand-700 text-xs font-bold rounded-md">步驟 1 / 2</span>
+        </div>
+
+        <div class="flex gap-2 mb-4">
+          <button type="button" id="bind-google" class="np-btn" data-np="bind" data-arg="google">綁定 Google</button>
+          <button type="button" id="bind-facebook" class="np-btn" data-np="bind" data-arg="facebook">綁定 Facebook</button>
         </div>
 
         <form id="profile-form" class="space-y-5">
@@ -369,7 +415,7 @@
             <!-- 聯絡方式 -->
             <div>
               <label for="input-contact" class="block text-sm font-bold text-slate-700 mb-1.5">聯絡方式 <span class="text-slate-400 font-normal">(選填)</span></label>
-              <input type="text" id="input-contact" placeholder="Email 或手機號碼（AES-256 加密保護）"
+              <input type="text" id="input-contact" placeholder="Email 或手機號碼（儲存於您的帳號資料）"
                 class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-600 outline-none text-sm transition" />
             </div>
           </div>
@@ -521,78 +567,37 @@
   
 <!-- ==================== 登入與 QR Code Modal ==================== -->
   <div id="login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative animate-fade-in">
-      <button data-click="closeLoginModal" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 p-1">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative animate-fade-in" role="dialog" aria-modal="true" aria-label="登入或註冊">
+      <button type="button" data-click="closeLoginModal" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 p-1" aria-label="關閉">✕</button>
       <div class="text-center mb-6">
         <h3 class="text-xl font-bold text-slate-900">登入 NeuroPrint AI</h3>
-        <p class="text-xs text-slate-500 mt-1">無需密碼，系統將自動配發去識別化專屬 UserID</p>
+        <p class="text-xs text-slate-500 mt-1">首次使用社群登入會自動配發專屬 UserID</p>
       </div>
-
-      <!-- 登入方式切換 Tabs -->
-      <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-6 text-xs font-bold">
-        <button id="tab-oauth" data-click="switchLoginTab" data-arg="oauth" class="py-2 rounded-lg bg-white text-brand-700 shadow-sm transition">
-          社群帳號快速登入
-        </button>
-        <button id="tab-qr" data-click="switchLoginTab" data-arg="qr" class="py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">
-          QR Code 跨裝置登入
-        </button>
+      <div class="np-tabs" role="tablist">
+        <button type="button" role="tab" id="tab-account" data-np="tab" data-arg="account" aria-selected="true">帳號密碼</button>
+        <button type="button" role="tab" id="tab-oauth" data-np="tab" data-arg="oauth" aria-selected="false">社群帳號</button>
+        <button type="button" role="tab" id="tab-qr" data-np="tab" data-arg="qr" aria-selected="false">QR Code</button>
       </div>
-
-      <!-- Tab 1: Google / FB 登入 -->
-      <div id="panel-oauth" class="space-y-3">
-        <button data-click="simulateLogin" data-arg="Google" class="w-full flex items-center justify-center gap-3 py-3 px-4 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm rounded-xl border border-slate-300 shadow-sm transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24">
-            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
-            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
-            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
-          </svg>
-          使用 Google 帳號繼續
-        </button>
-
-        <button data-click="simulateLogin" data-arg="Facebook" class="w-full flex items-center justify-center gap-3 py-3 px-4 bg-[#1877F2] hover:bg-[#166fe5] text-white font-bold text-sm rounded-xl shadow-sm transition">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-          </svg>
-          使用 Facebook 帳號繼續
-        </button>
+      <div id="panel-account">
+        <label for="np-account" class="text-xs font-bold">帳號</label>
+        <input id="np-account" class="np-input" type="text" autocomplete="username" autocapitalize="none" maxlength="30" />
+        <label for="np-password" class="text-xs font-bold">密碼</label>
+        <input id="np-password" class="np-input" type="password" autocomplete="current-password" maxlength="64" />
+        <button type="button" class="np-btn primary" data-np="login">登入</button>
+        <button type="button" class="np-btn" data-np="to-register">註冊新帳號</button>
       </div>
-
-      <!-- Tab 2: QR Code 跨裝置登入 -->
+      <div id="panel-oauth" class="hidden">
+        <button type="button" class="np-btn" data-np="oauth" data-arg="google">使用 Google 帳號繼續</button>
+        <button type="button" class="np-btn" data-np="oauth" data-arg="facebook">使用 Facebook 帳號繼續</button>
+      </div>
       <div id="panel-qr" class="hidden text-center">
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-4 inline-block">
-          <!-- 模擬動態生成的 SVG QR Code -->
-          <svg id="qr-svg" class="w-40 h-40 mx-auto text-slate-800" viewBox="0 0 100 100" fill="currentColor">
-            <rect x="10" y="10" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
-            <rect x="17" y="17" width="11" height="11"/>
-            <rect x="65" y="10" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
-            <rect x="72" y="17" width="11" height="11"/>
-            <rect x="10" y="65" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
-            <rect x="17" y="72" width="11" height="11"/>
-            <!-- 隨機資料點 -->
-            <rect x="45" y="12" width="6" height="6"/><rect x="45" y="24" width="6" height="12"/>
-            <rect x="12" y="45" width="12" height="6"/><rect x="30" y="45" width="18" height="6"/>
-            <rect x="55" y="45" width="6" height="18"/><rect x="68" y="45" width="10" height="6"/>
-            <rect x="84" y="45" width="6" height="12"/><rect x="45" y="68" width="12" height="6"/>
-            <rect x="65" y="65" width="12" height="12"/><rect x="82" y="72" width="8" height="18"/>
-            <rect x="45" y="82" width="14" height="8"/>
-          </svg>
-          <p class="text-[11px] font-mono text-slate-400 mt-2">Session Token: <span id="qr-token-text">QR-8921-SYNC</span></p>
-        </div>
-        <p class="text-xs text-slate-600 mb-4">請使用手機掃描上方 QR Code，即可同步手機相機拍照與電腦瀏覽報告</p>
-        <button data-click="simulateLogin" data-arg="QR Code 掃碼" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm transition">
-          📱 模擬手機已完成掃碼授權
-        </button>
+        <img id="qr-image" alt="登入用 QR Code" />
+        <p class="text-xs mt-2">驗證碼</p>
+        <p id="qr-code">----</p>
+        <p id="qr-status" class="text-xs text-slate-600" role="status"></p>
+        <button type="button" class="np-btn" data-np="qr-refresh">重新產生 QR Code</button>
       </div>
-
-      <p class="text-[11px] text-slate-400 text-center mt-5">
-        登入即表示您同意本系統之「零生物影像留存」與「去識別化隱私保護策略」
-      </p>
+      <p class="text-[11px] text-slate-400 text-center mt-5">登入即表示您同意系統儲存帳號、登入紀錄、聯絡方式（選填）與紋型分析結果，不儲存指紋照片。<a href="/privacy" target="_blank" rel="noopener">隱私權政策</a></p>
     </div>
   </div>
 
@@ -607,6 +612,7 @@
         <a href="https://www.linkedin.com/in/tsengwingxuan/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">LinkedIn</a>
         <a href="https://www.instagram.com/tseng.wing.xuan/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram</a>
         <button type="button" data-copy-line="@anego-zong" class="copy-line-btn hover:text-white transition">LINE: @anego-zong</button>
+        <a href="/privacy" class="hover:text-white transition">隱私權政策與資料刪除</a>
       </div>
     </div>
   </footer>
@@ -623,6 +629,8 @@
 
   <script src="assets/site.4c7cd99c.js" defer></script>
   <script src="assets/vendor/chart.min.fbc45926.js" defer></script>
-  <script src="assets/dermatoglyphic.6ffbe76c.js" defer></script>
+  <script src="assets/vendor/qrcode.18ae399f.js" defer></script>
+  <script src="assets/dermatoglyphic.aa728300.js" defer></script>
+  <script src="assets/np-auth.e2c6ecf6.js" defer></script>
 </body>
 </html>
