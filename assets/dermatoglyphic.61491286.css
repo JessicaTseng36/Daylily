@@ -98,3 +98,12 @@
     body.night-mode main .bg-white .text-brand-900 {
       color: #f3dcb8;
     }
+
+    /* ===== 登入視窗 ===== */
+    #login-modal > div { max-height: 92vh; overflow-y: auto; }
+    .np-btn { display: block; width: 100%; margin-top: 8px; padding: 11px; font-size: 14px; font-weight: 700; border: 1px solid #b9813f; border-radius: 10px; }
+    .np-btn.primary { background: #8a5a24; color: #fff; }
+    .np-btn:disabled { opacity: 0.55; }
+    .np-btn.line { background: #06c755; border-color: #06c755; color: #10240f; }
+    #inapp-hint { margin-top: 10px; font-size: 12px; color: #c0392b; }
+    body.night-mode #inapp-hint { color: #ff9b8a; }

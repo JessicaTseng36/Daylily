@@ -1,6 +1,8 @@
 // NeuroPrint 同源代理：瀏覽器只連 /api/np，GAS 網址與密鑰僅存在伺服器端（因此沒有 CORS 問題）
-const POST_ACTIONS = ['register', 'login', 'logout', 'me', 'save_result', 'save_profile', 'qr_new', 'qr_approve', 'qr_poll'];
+const POST_ACTIONS = ['logout', 'me', 'save_result', 'save_profile'];
 const PROVIDERS = {
+  line: { auth: 'https://access.line.me/oauth2/v2.1/authorize', token: 'https://api.line.me/oauth2/v2.1/token',
+    info: 'https://api.line.me/oauth2/v2.1/userinfo', scope: 'openid profile', id: 'LINE_CHANNEL_ID', secret: 'LINE_CHANNEL_SECRET' },
   google: { auth: 'https://accounts.google.com/o/oauth2/v2/auth', token: 'https://oauth2.googleapis.com/token',
     info: 'https://openidconnect.googleapis.com/v1/userinfo', scope: 'openid profile', id: 'GOOGLE_CLIENT_ID', secret: 'GOOGLE_CLIENT_SECRET' },
   facebook: { auth: 'https://www.facebook.com/v23.0/dialog/oauth', token: 'https://graph.facebook.com/v23.0/oauth/access_token',

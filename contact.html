@@ -170,19 +170,31 @@
                 />
               </div>
 
-              <!-- 聯絡方式類型與帳號/電話/Email -->
               <div>
-                <label for="visitor-contact" class="block text-sm font-semibold text-slate-800 mb-1.5">
-                  Email / 電話 / LINE ID <span class="text-rose-500" aria-hidden="true">*</span>
+                <label for="visitor-email" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  Email（以下三項至少填一項）
                 </label>
-                <input
-                  id="visitor-contact" maxlength="100"
-                  name="contact"
-                  type="text"
-                  required
-                  placeholder="例如：name@example.com 或 0912-345-678"
-                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition"
-                />
+                <input id="visitor-email" name="email" type="email" maxlength="50" autocomplete="email"
+                  placeholder="例如：name@example.com"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition" />
+              </div>
+
+              <div>
+                <label for="visitor-phone" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  手機
+                </label>
+                <input id="visitor-phone" name="phone" type="tel" maxlength="16" autocomplete="tel"
+                  placeholder="例如：0912-345-678"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition" />
+              </div>
+
+              <div>
+                <label for="visitor-line" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                  LINE ID
+                </label>
+                <input id="visitor-line" name="lineId" type="text" maxlength="20" autocapitalize="none"
+                  placeholder="例如：your.line_id"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition" />
               </div>
             </div>
 
@@ -283,6 +295,6 @@
   </div>
 
   <script src="assets/site.4c7cd99c.js" defer></script>
-  <script src="assets/contact.b3758b50.js" defer></script>
+  <script src="assets/contact.5c177919.js" defer></script>
 </body>
 </html>

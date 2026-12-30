@@ -9,11 +9,15 @@ export async function onRequestPost({ request, env }) {
   let d;
   try { d = JSON.parse(raw); } catch { return reply(false, '格式錯誤', 400); }
   const s = (v) => (typeof v === 'string' ? v.trim() : '');
-  const name = s(d?.name), contact = s(d?.contact), topic = s(d?.topic), message = s(d?.message);
+  const name = s(d?.name), email = s(d?.email), phone = s(d?.phone), lineId = s(d?.lineId), topic = s(d?.topic), message = s(d?.message);
   if (s(d?.website) || !(d?.elapsed >= 3000)) return reply(false, '請稍候再送出', 400);
   if (name.length < 2 || name.length > 50) return reply(false, '姓名請填 2 至 50 字', 400);
-  const okContact = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || /^\+?[\d\- ]{8,18}$/.test(contact) || /^@?[A-Za-z0-9._-]{4,30}$/.test(contact);
-  if (contact.length > 100 || !okContact) return reply(false, '請填寫有效的 Email、電話或 LINE ID', 400);
+  if (!email && !phone && !lineId) return reply(false, 'Email、手機、LINE ID 請至少填一項', 400);
+  if (email && (email.length > 50 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) return reply(false, 'Email 格式不正確', 400);
+  if (phone && (phone.length > 16 || !/^(09\d{8}|\+\d{8,14})$/.test(phone.replace(/[\s-]/g, '')))) return reply(false, '手機格式不正確', 400);
+  if (lineId && !/^@?[A-Za-z0-9._-]{4,20}$/.test(lineId)) return reply(false, 'LINE ID 格式不正確', 400);
+  // contact 維持給現有的 Apps Script 使用；email、phone、lineId 供日後分欄
+  const contact = [email, phone, lineId].filter(Boolean).join(' / ');
   if (!TOPICS.includes(topic)) return reply(false, '主題不正確', 400);
   if (message.length < 10 || message.length > 1000) return reply(false, '留言請填 10 至 1000 字', 400);
   if ((message.match(/https?:\/\/|www\./gi) || []).length > 1) return reply(false, '留言最多附 1 個網址', 400);
@@ -24,7 +28,7 @@ export async function onRequestPost({ request, env }) {
   if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) return fail('GAS_URL 格式錯誤，需為 https://script.google.com/.../exec');
   let status, text;
   try {
-    const r = await fetch(url, { method: 'POST', body: JSON.stringify({ secret, name, contact, topic, message }) });
+    const r = await fetch(url, { method: 'POST', body: JSON.stringify({ secret, name, contact, email, phone, lineId, topic, message }) });
     status = r.status; text = await r.text();
   } catch (err) { return fail('連不到 Apps Script：' + err.message); }
   let out;

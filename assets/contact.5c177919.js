@@ -10,7 +10,9 @@
         const heroBtn = document.getElementById('hero-contact-btn');
         const form = document.getElementById('contact-form');
         const nameInput = document.getElementById('visitor-name');
-        const contactInput = document.getElementById('visitor-contact');
+        const emailInput = document.getElementById('visitor-email');
+        const phoneInput = document.getElementById('visitor-phone');
+        const lineInput = document.getElementById('visitor-line');
         const topicInput = document.getElementById('visitor-topic');
         const messageInput = document.getElementById('visitor-message');
         const successBox = document.getElementById('contact-success-box');
@@ -47,10 +49,15 @@
           [nameInput, function (v) {
             return !v ? '請輸入姓名或稱呼' : (v.length < 2 ? '姓名至少 2 個字' : '');
           }],
-          [contactInput, function (v) {
-            if (!v) return '請輸入 Email、電話或 LINE ID';
-            const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || /^\+?[\d\- ]{8,18}$/.test(v) || /^@?[A-Za-z0-9._-]{4,30}$/.test(v);
-            return ok ? '' : '格式不正確。例如 name@example.com、0912-345-678，或 4 至 30 字的 LINE ID';
+          [emailInput, function (v) {
+            if (!v) return (phoneInput.value.trim() || lineInput.value.trim()) ? '' : 'Email、手機、LINE ID 請至少填一項';
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Email 格式不正確，例如 name@example.com';
+          }],
+          [phoneInput, function (v) {
+            return !v || /^(09\d{8}|\+\d{8,14})$/.test(v.replace(/[\s-]/g, '')) ? '' : '手機格式不正確，例如 0912-345-678';
+          }],
+          [lineInput, function (v) {
+            return !v || /^@?[A-Za-z0-9._-]{4,20}$/.test(v) ? '' : 'LINE ID 請填 4 至 20 個英數字，可含 . _ -';
           }],
           [messageInput, function (v) {
             if (v.length < 10) return '留言至少 10 個字（目前 ' + v.length + ' 個字）';
@@ -82,6 +89,13 @@
           });
         });
 
+        // 改填手機或 LINE ID 時，清掉「至少填一項」的提示
+        [phoneInput, lineInput].forEach(function (el) {
+          el.addEventListener('input', function () {
+            if (emailInput.getAttribute('aria-invalid') === 'true') check(emailInput, rules[1][1]);
+          });
+        });
+
         function setSubmittingState(submitting) {
           isSubmitting = submitting;
           if (submitBtn) {
@@ -98,7 +112,9 @@
 
           try {
             const nameVal = (nameInput.value || '').trim();
-            const contactVal = (contactInput.value || '').trim();
+            const emailVal = emailInput.value.trim();
+            const phoneVal = phoneInput.value.trim();
+            const lineVal = lineInput.value.trim();
             const topicVal = (topicInput.value || '').trim();
             const messageVal = (messageInput.value || '').trim();
 
@@ -110,7 +126,7 @@
             }
 
             const trap = document.getElementById('visitor-website');
-            const payload = { name: nameVal, contact: contactVal, topic: topicVal, message: messageVal,
+            const payload = { name: nameVal, email: emailVal, phone: phoneVal, lineId: lineVal, topic: topicVal, message: messageVal,
               website: trap ? trap.value : '', elapsed: Date.now() - openedAt };
             setSubmittingState(true);
             fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
